@@ -12,8 +12,11 @@ const WORD = "Firstday";
 
 // The gate only accepts 1-20 characters of non-blank text, and the
 // bounty wants exactly one word, so refuse to write anything else.
-if (!/^[^\s]{1,20}$/.test(WORD)) {
-  throw new Error(`WORD must be a single word of 1-20 characters, got: ${JSON.stringify(WORD)}`);
+// The judge reads the word as a name on a calendar, so keep it to
+// plain letters only: no digits, no punctuation, nothing that reads
+// like a code or a joke that needs explaining.
+if (!/^[A-Za-z]{1,20}$/.test(WORD)) {
+  throw new Error(`WORD must be a single word of 1-20 letters, got: ${JSON.stringify(WORD)}`);
 }
 
 const outPath = process.env.ENTRY_OUTPUT ?? "/output/entry.txt";
